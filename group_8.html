@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GROUP 8 MINI WEBPAGE</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f8f3;
+            color: #333;
+        }
+
+        header {
+            background: #174d35;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        nav {
+            background: #286b48;
+            padding: 15px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 12px;
+            font-weight: bold;
+        }
+
+        .hero {
+            height: 430px;
+            background:
+                linear-gradient(#0005, #0007),
+                url("https://kapampangantraveller.com/wp-content/uploads/2019/10/tanay-rizal-travel-guide-budget.jpg") center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 19px;
+        }
+
+        section {
+            padding: 45px 8%;
+            text-align: center;
+        }
+
+        h2 {
+            color: #174d35;
+            margin-bottom: 20px;
+            font-size: 30px;
+        }
+
+        .spots {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 25px;
+        }
+
+        #spots {
+            position: relative;
+            overflow: hidden;
+            isolation: isolate;
+        }
+
+        .spots-background-track {
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            display: flex;
+            width: max-content;
+            animation: spots-scroll 35s linear infinite;
+            opacity: 0.6;
+        }
+
+        .spots-background-track img {
+            width: clamp(230px, 25vw, 360px);
+            height: 100%;
+            object-fit: cover;
+        }
+
+        @keyframes spots-scroll {
+            to {
+                transform: translateX(-50%);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .spots-background-track {
+                animation: none;
+            }
+        }
+
+        .card {
+            background: rgb(255 255 255 / 65%);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px #0002;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateY(-7px);
+        }
+
+        .card img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+            transition: height 0.3s;
+        }
+
+        .card.is-expanded {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+            width: min(90vw, 700px);
+            max-height: 90vh;
+            overflow-y: auto;
+            background: #fff;
+            box-shadow: 0 8px 24px #0003;
+            animation: card-expand 0.3s ease-out;
+        }
+
+        @keyframes card-expand {
+            from {
+                opacity: 0.85;
+                transform: translate(-50%, -50%) scale(0.96);
+            }
+
+            to {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1);
+            }
+        }
+
+        .card.is-expanded:hover {
+            transform: translate(-50%, -50%);
+        }
+
+        .card.is-expanded img {
+            height: 320px;
+            max-height: 40vh;
+            object-fit: contain;
+            background: #f4f8f3;
+        }
+
+        .card .extra-details {
+            display: none;
+            padding: 0 20px 20px;
+            line-height: 1.6;
+        }
+
+        .card.is-expanded .extra-details {
+            display: block;
+        }
+
+        .card:focus-visible {
+            outline: 3px solid #286b48;
+            outline-offset: 3px;
+        }
+
+        .card h3 {
+            color: #286b48;
+            margin: 15px;
+        }
+
+        .card p {
+            padding: 0 15px 20px;
+            line-height: 1.5;
+        }
+
+        .about {
+            background: #e0eee3;
+            line-height: 1.8;
+        }
+
+        footer {
+            background: #174d35;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        button {
+            background: #286b48;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 6px;
+            margin-top: 20px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #123b29;
+        }
+
+        .map-link {
+            display: none;
+            color: #286b48;
+            font-weight: bold;
+            margin: 0 15px 20px;
+            text-decoration: none;
+        }
+
+        .card.is-expanded .map-link {
+            display: inline-block;
+        }
+
+        .map-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>EXPLORE THE TANAY, RIZAL</h1>
+        <p>Discover Nature, Adventure and Beauty</p>
+    </header>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#spots">Tourist Spots</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="hero" id="home">
+        <h1>Welcome to Tanay, Rizal!</h1>
+        <p>Experience the beautiful tourist destinations
+            of Tanay, Rizal.</p>
+        <button onclick="document.getElementById('spots').scrollIntoView()">
+            Explore Now
+        </button>
+    </div>
+
+    <section id="spots">
+        <div class="spots-background-track" aria-hidden="true">
+            <img src="https://ik.imagekit.io/tvlk/blog/2023/07/shutterstock_1651433749-3.jpg?tr=dpr-2,w-675" alt="">
+            <img src="https://campsites.ph/uploads/images/campsite-80-kamp-kawayan-nature-camp-f44276a67ab4c14a155064ce6c330528.jpg"
+                alt="">
+            <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2b/0d/fb/2b/bayan-ng-tanay-rizal.jpg?w=1000&amp;h=1000&amp;s=1"
+                alt="">
+            <img src="https://jonashares.weebly.com/uploads/2/1/8/1/21818090/img-2355_orig.jpg" alt="">
+            <img src="https://lakbaypinas.com/wp-content/uploads/2025/04/snapins-ai_2840132556860373185.jpg" alt="">
+            <img src="https://ik.imagekit.io/tvlk/blog/2023/07/shutterstock_1651433749-3.jpg?tr=dpr-2,w-675" alt="">
+            <img src="https://campsites.ph/uploads/images/campsite-80-kamp-kawayan-nature-camp-f44276a67ab4c14a155064ce6c330528.jpg"
+                alt="">
+            <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2b/0d/fb/2b/bayan-ng-tanay-rizal.jpg?w=1000&amp;h=1000&amp;s=1"
+                alt="">
+            <img src="https://jonashares.weebly.com/uploads/2/1/8/1/21818090/img-2355_orig.jpg" alt="">
+            <img src="https://lakbaypinas.com/wp-content/uploads/2025/04/snapins-ai_2840132556860373185.jpg" alt="">
+        </div>
+        <h2>Famous Tourist Spots</h2>
+
+        <div class="spots">
+
+            <div class="card" tabindex="0" role="group" aria-expanded="false"
+                aria-label="Daranak Falls details; activate to expand">
+                <img
+                    src="https://lakbaypinas.com/wp-content/uploads/2024/12/Snapinsta.app_44847254_1212141298962288_3598498259750822836_n_1080.jpg">
+                <h3>Daranak Falls</h3>
+                <p>A beautiful waterfall surrounded by
+                    green trees and natural rock formations.
+                    Perfect for swimming and relaxation.</p>
+                <p class="extra-details">Enjoy the cascading water and scenic forest surroundings. Visitors commonly
+                    come for a refreshing swim, photos, and a relaxing day outdoors. Bring suitable footwear and follow
+                    posted safety guidance around the water and rocks.</p>
+                <a class="map-link"
+                    href="https://www.google.com/maps/search/?api=1&amp;query=Daranak+Falls%2C+Tanay%2C+Rizal"
+                    target="_blank" rel="noopener noreferrer">View on Google Maps</a>
+            </div>
+
+            <div class="card" tabindex="0" role="group" aria-expanded="false"
+                aria-label="Mount Sembrano details; activate to expand">
+                <img
+                    src="https://lakbaypinas.com/wp-content/uploads/2024/08/Snapinsta.app_426231465_18038851438733524_6118780789523937276_n_1080-1-1024x768.jpg.webp">
+                <h3>Mt.Sembrano</h3>
+                <p>A nature conservation area featuring
+                    amazing limestone formations, forests,
+                    and exciting trails.</p>
+                <p class="extra-details">Mount Sembrano is known for its hiking routes and broad views over the
+                    surrounding landscape. Prepare for an uphill outdoor trek with water, sun protection, and sturdy
+                    footwear, and check local conditions before setting out.</p>
+                <a class="map-link"
+                    href="https://www.google.com/maps/search/?api=1&amp;query=Mount+Sembrano%2C+Tanay%2C+Rizal"
+                    target="_blank" rel="noopener noreferrer">View on Google Maps</a>
+            </div>
+
+            <div class="card" tabindex="0" role="group" aria-expanded="false"
+                aria-label="Masungi Georeserve details; activate to expand">
+                <img
+                    src="https://images.squarespace-cdn.com/content/v1/664c966aaf9d950d24807190/40c21c43-dc9d-44f2-89f9-b3d5f10dedd9/the_long_run_masungi_georeserve-12.jpg?format=2500w">
+                <h3>Masungi Georeserve</h3>
+                <p>A popular hiking destination offering
+                    breathtaking mountain views and
+                    beautiful natural scenery.</p>
+                <p class="extra-details">Explore a protected limestone landscape with forest scenery and guided outdoor
+                    experiences. Visits require planning, so check the reserve's official visitor information for
+                    current booking requirements, available routes, and guidelines.</p>
+                <a class="map-link"
+                    href="https://www.google.com/maps/search/?api=1&amp;query=Masungi+Georeserve%2C+Tanay%2C+Rizal"
+                    target="_blank" rel="noopener noreferrer">View on Google Maps</a>
+            </div>
+
+            <div class="card" tabindex="0" role="group" aria-expanded="false"
+                aria-label="Tinipak River details; activate to expand">
+                <img
+                    src="https://th.bing.com/th/id/R.bc001e2055467c77b87bbd3ab7179b8b?rik=fwX%2f1e6nrZkw9A&riu=http%3a%2f%2ftarakahitsaan.com%2fimages%2fspots%2ftinipak-river-rizal.jpg&ehk=yPWBL5q72jYytq1aV%2fdAVXoIKbx5d%2bXj0GwDsASAqek%3d&risl=1&pid=ImgRaw&r=0">
+                <h3>Tinipak River</h3>
+                <p>Famous for its clear river waters
+                    and beautiful white marble rock
+                    formations.</p>
+                <p class="extra-details">The river's clear water and pale marble boulders make it a striking place for
+                    nature walks and photography. Access involves an outdoor trek; wear grippy footwear and take care on
+                    wet rocks. Check local access and weather conditions before visiting.</p>
+                <a class="map-link"
+                    href="https://www.google.com/maps/search/?api=1&amp;query=Tinipak+River%2C+Tanay%2C+Rizal"
+                    target="_blank" rel="noopener noreferrer">View on Google Maps</a>
+            </div>
+
+            <div class="card" tabindex="0" role="group" aria-expanded="false"
+                aria-label="Calinawan Cave details; activate to expand">
+                <img
+                    src="https://th.bing.com/th/id/R.0e3f1c5d8b9a4e7f8c2b6f1a2e3c4d5e?rik=fwX%2f1e6nrZkw9A&riu=http%3a%2f%2ftarakahitsaan.com%2fimages%2fspots%2fcalinawan-cave-rizal.jpg&ehk=yPWBL5q72jYytq1aV%2fdAVXoIKbx5d%2bXj0GwDsASAqek%3d&risl=1&pid=ImgRaw&r=0">
+                <h3>Calinawan Cave</h3>
+                <p>A historical cave where visitors can
+                    discover rock formations and learn
+                    about Philippine history.</p>
+                <p class="extra-details">Explore cave passages and observe their natural rock formations with care. A
+                    local guide can help visitors understand the cave's history and navigate safely. Wear comfortable
+                    shoes, avoid touching formations, and follow any site rules.</p>
+                <a class="map-link"
+                    href="https://www.google.com/maps/search/?api=1&amp;query=Calinawan+Cave%2C+Tanay%2C+Rizal"
+                    target="_blank" rel="noopener noreferrer">View on Google Maps</a>
+            </div>
+
+
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <h2>About Tanay</h2>
+        <p>
+            Tanay, Rizal is one of the most beautiful tourist destinations in the Philippines, renowned for its stunning
+            natural attractions and rich cultural heritage. Nestled in the mountains of Rizal Province, Tanay offers
+            breathtaking landscapes, majestic waterfalls, scenic rivers, fascinating caves, and panoramic mountain
+            views. Popular attractions such as Daranak Falls, Batlag Falls, Calinawan Cave, and Masungi Georeserve make
+            it a favorite destination for nature lovers and adventure seekers. Whether you are looking for outdoor
+            adventures, sightseeing opportunities, or a peaceful escape from city life, Tanay provides a perfect blend
+            of relaxation, excitement, and natural beauty that leaves every visitor with unforgettable memories.
+        </p>
+    </section>
+
+    <section id="contact">
+        <h2>Visit Tanay, Rizal!</h2>
+        <p>Come and experience the beauty of Tanay.
+            Make unforgettable memories with family and friends!</p>
+        <button onclick="window.open('https://www.google.com/maps/search/Tanay+Rizal')">
+            View Location
+        </button>
+    </section>
+
+    <footer>
+        <p>© 2026 Explore Tanay, Rizal | Tourism Website</p>
+        <p>Discover • Explore • Experience</p>
+    </footer>
+
+    <script>
+        document.querySelectorAll('.card').forEach(function (card) {
+            function toggleCard() {
+                var expanded = card.classList.toggle('is-expanded');
+                card.setAttribute('aria-expanded', expanded);
+            }
+
+            card.addEventListener('click', function (event) {
+                if (!event.target.closest('a')) toggleCard();
+            });
+
+            card.addEventListener('keydown', function (event) {
+                if ((event.key === 'Enter' || event.key === ' ') && !event.target.closest('a')) {
+                    event.preventDefault();
+                    toggleCard();
+                }
+            });
+        });
+
+        document.addEventListener('click', function (event) {
+            document.querySelectorAll('.card.is-expanded').forEach(function (card) {
+                if (!card.contains(event.target)) {
+                    card.classList.remove('is-expanded');
+                    card.setAttribute('aria-expanded', 'false');
+                }
+            });
+        });
+    </script>
+
+</body>
+
+</html>
